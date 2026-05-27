@@ -1,0 +1,145 @@
+mport React from "react";
+import { motion } from "framer-motion";
+import { Mail, MapPin, Phone, Globe, CalendarDays, Users, BookOpen, ShieldCheck } from "lucide-react";
+
+export default function NewBethelWebsite() {
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <header className="bg-white shadow-sm">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
+          <div className="flex items-center gap-4">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full border-2 border-slate-800 bg-slate-100 text-center text-xs font-bold">
+              SDA<br />ACADEMY
+            </div>
+            <div>
+              <h1 className="text-2xl font-extrabold tracking-tight md:text-4xl">New Bethel SDA Academy</h1>
+              <p className="mt-1 italic text-slate-600">Building Character. Nurturing Excellence.</p>
+            </div>
+          </div>
+          <a href="#contact" className="hidden rounded-2xl bg-slate-900 px-5 py-3 font-semibold text-white shadow md:block">Contact Us</a>
+        </div>
+      </header>
+
+      <main>
+        <section className="bg-gradient-to-br from-slate-900 to-slate-700 px-6 py-20 text-white">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 md:grid-cols-2">
+            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+              <p className="mb-3 text-sm font-bold uppercase tracking-[0.3em] text-slate-300">Faith • Knowledge • Service</p>
+              <h2 className="text-4xl font-extrabold leading-tight md:text-6xl">Educating hearts and minds for excellence.</h2>
+              <p className="mt-6 max-w-xl text-lg leading-8 text-slate-200">Welcome to New Bethel SDA Academy, where we partner with parents to support the holistic development of every child in a caring, Christ-centered learning environment.</p>
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a href="#admissions" className="rounded-2xl bg-white px-6 py-3 font-bold text-slate-900 shadow">Admissions</a>
+                <a href="#uniforms" className="rounded-2xl border border-white px-6 py-3 font-bold text-white">Uniform Guide</a>
+              </div>
+            </motion.div>
+            <div className="rounded-[2rem] bg-white/10 p-6 shadow-2xl ring-1 ring-white/20">
+              <div className="rounded-[1.5rem] bg-white p-8 text-slate-900">
+                <h3 className="text-2xl font-bold">School Year 2025–2026</h3>
+                <p className="mt-3 text-slate-600">Registration and parent notices are available through the school office.</p>
+                <div className="mt-6 space-y-4">
+                  <Info icon={<Phone />} text="562-7218" />
+                  <Info icon={<Mail />} text="info@newbethel.edu.ag" />
+                  <Info icon={<MapPin />} text="P.O. Box 109, St. John's, Antigua, W.I." />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="about" className="px-6 py-16">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="text-3xl font-extrabold">About Our Academy</h2>
+            <p className="mt-4 max-w-3xl text-lg leading-8 text-slate-700">New Bethel SDA Academy provides a supportive learning space where students are encouraged to grow academically, spiritually, socially, and morally.</p>
+            <div className="mt-10 grid gap-6 md:grid-cols-3">
+              <Card icon={<ShieldCheck />} title="Character" text="We encourage respect, responsibility, kindness, and integrity." />
+              <Card icon={<BookOpen />} title="Excellence" text="We promote strong study habits and a love for learning." />
+              <Card icon={<Users />} title="Community" text="We value partnership between school, home, and church." />
+            </div>
+          </div>
+        </section>
+
+        <section id="uniforms" className="bg-white px-6 py-16">
+          <div className="mx-auto max-w-7xl">
+            <h2 className="text-3xl font-extrabold">Uniform Guidelines</h2>
+            <p className="mt-3 text-slate-600">Parents are asked to ensure students are neatly dressed according to the assigned uniform days.</p>
+            <div className="mt-8 overflow-hidden rounded-3xl border border-slate-200 shadow-sm">
+              <table className="w-full border-collapse bg-white text-left text-sm md:text-base">
+                <thead className="bg-slate-900 text-white">
+                  <tr>
+                    <th className="p-4">Days</th>
+                    <th className="p-4">Uniform Type</th>
+                    <th className="p-4">Girls</th>
+                    <th className="p-4">Boys</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200">
+                  <Row day="Mondays & Thursdays" type="Regular Uniform" girls="Blue blouse, jumper with crest, navy blue socks, black shoes" boys="Blue shirt with crest, blue pants, navy blue socks, black shoes" />
+                  <Row day="Tuesdays" type="P.E. Uniform" girls="House shirt, white skirt, white socks, plain white shoes" boys="House shirt, white shorts, white socks, plain white shoes" />
+                  <Row day="Wednesdays" type="Dress Uniform" girls="White blouse & tie, jumper, navy pants, black shoes" boys="White shirt with crest & tie, navy pants, black shoes" />
+                  <Row day="Fridays" type="House Uniform" girls="House shirt, jumper with crest, navy blue socks, black shoes" boys="House shirt, blue pants, navy blue socks, black shoes" />
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="admissions" className="px-6 py-16">
+          <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-2">
+            <div>
+              <h2 className="text-3xl font-extrabold">Admissions</h2>
+              <p className="mt-4 text-lg leading-8 text-slate-700">We welcome families who desire a nurturing and values-based education for their children. Contact the school office for registration details, fees, and required documents.</p>
+            </div>
+            <div className="rounded-3xl bg-slate-900 p-8 text-white shadow-xl">
+              <CalendarDays className="mb-4 h-10 w-10" />
+              <h3 className="text-2xl font-bold">Office Support</h3>
+              <p className="mt-3 text-slate-200">Call or email us for enrollment information, uniform guidance, school fee details, and parent notices.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact" className="bg-slate-950 px-6 py-12 text-white">
+        <div className="mx-auto grid max-w-7xl gap-8 md:grid-cols-3">
+          <div>
+            <h2 className="text-2xl font-extrabold">New Bethel SDA Academy</h2>
+            <p className="mt-2 text-slate-300">Faith | Knowledge | Service</p>
+          </div>
+          <Info icon={<Phone />} text="562-7218" />
+          <Info icon={<Mail />} text="info@newbethel.edu.ag" />
+          <Info icon={<MapPin />} text="P.O. Box 109, St. John's, Antigua, W.I." />
+          <Info icon={<Globe />} text="www.newbethel.edu.ag" />
+        </div>
+      </footer>
+    </div>
+  );
+}
+
+function Info({ icon, text }) {
+  return (
+    <div className="flex items-center gap-3 text-sm md:text-base">
+      <span className="text-slate-500 [&>svg]:h-5 [&>svg]:w-5">{icon}</span>
+      <span>{text}</span>
+    </div>
+  );
+}
+
+function Card({ icon, title, text }) {
+  return (
+    <div className="rounded-3xl bg-white p-8 shadow-sm ring-1 ring-slate-200">
+      <div className="mb-4 text-slate-900 [&>svg]:h-9 [&>svg]:w-9">{icon}</div>
+      <h3 className="text-xl font-bold">{title}</h3>
+      <p className="mt-3 leading-7 text-slate-600">{text}</p>
+    </div>
+  );
+}
+
+function Row({ day, type, girls, boys }) {
+  return (
+    <tr className="align-top">
+      <td className="p-4 font-semibold">{day}</td>
+      <td className="p-4">{type}</td>
+      <td className="p-4 text-slate-700">{girls}</td>
+      <td className="p-4 text-slate-700">{boys}</td>
+    </tr>
+  );
+}
